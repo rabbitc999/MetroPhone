@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设计稿 12 通勤距离：通栏浅蓝标题 + 三张卡片 + 整宽/两列瓷片 + 分段列表 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/qq_page_bg"
+    tools:ignore="HardcodedText,Autofill">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:paddingTop="0dp"
+        android:paddingBottom="@dimen/page_padding_bottom">
+
+        <LinearLayout
+            android:id="@+id/selectionPanel"
+            style="@style/QqHeadBar"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnBack"
+                style="@style/QqBackIconButton"
+                android:text=""
+                android:contentDescription="返回" />
+
+            <TextView
+                style="@style/QqHeadTitle"
+                android:text="通勤距离" />
+
+            <Button
+                android:id="@+id/btnBatchCalc"
+                style="@style/QqHeadAction"
+                android:text="批量计算" />
+        </LinearLayout>
+
+        <!-- 公司位置 -->
+        <LinearLayout
+            style="@style/QqCard"
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginEnd="@dimen/page_margin"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqCardTitle"
+                android:text="公司位置"
+                app:drawableStartCompat="@drawable/ic_building"
+                app:drawableTint="@color/qq_blue_dark" />
+
+            <LinearLayout style="@style/QqFieldLine">
+                <TextView
+                    style="@style/QqFieldLabel"
+                    android:text="公司详细地址" />
+
+                <EditText
+                    android:id="@+id/companyAddressInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:background="@null"
+                    android:hint="输入地址"
+                    android:maxLines="1"
+                    android:inputType="text"
+                    android:textSize="14sp"
+                    android:textColor="@color/qq_text" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/qq_line" />
+
+            <Button
+                android:id="@+id/btnCalculate"
+                style="@style/QqWideButton"
+                android:layout_marginTop="@dimen/gap_10"
+                android:text="计算" />
+        </LinearLayout>
+
+        <!-- 计算结果 -->
+        <LinearLayout
+            style="@style/QqCard"
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginEnd="@dimen/page_margin"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqCardTitle"
+                android:text="计算结果"
+                app:drawableStartCompat="@drawable/ic_chart"
+                app:drawableTint="@color/qq_blue_dark" />
+
+            <TextView
+                android:id="@+id/tvResult"
+                style="@style/QqMetaRow"
+                android:layout_marginTop="0dp"
+                android:text="等待计算中..."
+                app:drawableStartCompat="@drawable/ic_info"
+                app:drawableTint="@color/qq_muted" />
+
+            <LinearLayout style="@style/QqTileRow">
+
+                <LinearLayout
+                    style="@style/QqTile"
+                    android:layout_marginEnd="4dp">
+                    <TextView
+                        style="@style/QqSummaryTileLabel"
+                        android:text="距离" />
+                    <TextView
+                        android:id="@+id/tvCommuteDistance"
+                        style="@style/QqSummaryTileValue.Accent"
+                        android:text="0千米" />
+                </LinearLayout>
+                <LinearLayout
+                    style="@style/QqTile"
+                    android:layout_marginStart="4dp">
+                    <TextView
+                        style="@style/QqSummaryTileLabel"
+                        android:text="用时" />
+                    <TextView
+                        android:id="@+id/tvCommuteTime"
+                        style="@style/QqSummaryTileValue"
+                        android:text="0分钟" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqTileRow">
+                <LinearLayout
+                    style="@style/QqTile"
+                    android:layout_marginEnd="4dp">
+                    <TextView
+                        style="@style/QqSummaryTileLabel"
+                        android:text="票价" />
+                    <TextView
+                        android:id="@+id/tvCommuteFare"
+                        style="@style/QqSummaryTileValue"
+                        android:text="0元" />
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/QqTile"
+                    android:layout_marginStart="4dp">
+                    <TextView
+                        style="@style/QqSummaryTileLabel"
+                        android:text="换乘" />
+                    <TextView
+                        android:id="@+id/tvCommuteTransfers"
+                        style="@style/QqSummaryTileValue"
+                        android:text="0次换乘" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/commuteRouteList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_8"
+                android:divider="@null"
+                android:dividerHeight="0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

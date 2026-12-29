@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设计稿 16 高德 API Key：说明 + 两条 field-line + 主/次宽按钮 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:background="@color/qq_page_bg"
+    android:paddingStart="0dp"
+    android:paddingEnd="0dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="12dp">
+
+    <include layout="@layout/metro_editor_header" />
+
+    <!-- 内容区可滚动：API Key + 住处位置 + 未来模式等卡片加起来超过一屏 -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:fadeScrollbars="false"
+        android:scrollbarThumbVertical="@drawable/bg_scrollbar_thumb"
+        android:scrollbarSize="4dp"
+        android:scrollbars="vertical">
+
+        <!-- ScrollView 只允许一个直接子元素，所有卡片收进这个容器 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
+
+    <LinearLayout
+        style="@style/QqCard"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/QqSectionTitle"
+            android:text="高德地图 API-KEY" />
+
+        <LinearLayout style="@style/QqFieldLine">
+
+            <TextView
+                style="@style/QqFieldLabel"
+                android:text="API-KEY" />
+
+            <EditText
+                android:id="@+id/amapKeyInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="end"
+                android:hint="请输入 API-KEY"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textColor="@color/qq_text"
+                android:textColorHint="@color/qq_muted"
+                android:layout_marginStart="2pt"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/amapKeySaveBtn"
+            style="@style/QqWideButton"
+            android:text="保存" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/amapKeyClearBtn"
+            style="@style/QqWideButton.Secondary"
+            android:text="清空" />
+    </LinearLayout>
+
+    <!-- 住处位置：详细地址 / 最近地铁站 / 步行距离，供通勤距离页复用 -->
+    <LinearLayout
+        style="@style/QqCard"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/QqCardTitle"
+            android:text="住处位置"
+            app:drawableStartCompat="@drawable/ic_home"
+            app:drawableTint="@color/qq_blue_dark" />
+
+        <LinearLayout style="@style/QqFieldLine">
+
+            <TextView
+                style="@style/QqFieldLabel"
+                android:text="详细地址" />
+
+            <EditText
+                android:id="@+id/settingHomeAddress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="end"
+                android:hint="小区 / 街道门牌"
+                android:layout_marginStart="2pt"
+                android:maxLines="1"
+                android:inputType="text"
+                android:textColor="@color/qq_text"
+                android:textColorHint="@color/qq_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/QqFieldLine">
+
+            <TextView
+                style="@style/QqFieldLabel"
+                android:text="最近地铁站" />
+
+            <AutoCompleteTextView
+                android:id="@+id/settingHomeStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="end"
+                android:hint="输入站名"
+                android:layout_marginStart="2pt"
+                android:maxLines="1"
+                android:inputType="text"
+                android:textColor="@color/qq_text"
+                android:textColorHint="@color/qq_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/QqFieldLine">
+
+            <TextView
+                style="@style/QqFieldLabel"
+                android:text="步行距离（米）" />
+
+            <EditText
+                android:id="@+id/settingHomeDistance"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="end"
+                android:hint="800"
+                android:maxLines="1"
+                android:inputType="numberDecimal"
+                android:layout_marginStart="2pt"
+                android:textColor="@color/qq_text"
+                android:textColorHint="@color/qq_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/QqFieldLine">
+
+            <TextView
+                style="@style/QqFieldLabel"
+                android:text="步行速度（米/分）" />
+
+            <EditText
+                android:id="@+id/settingWalkSpeed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="end"
+                android:hint="80"
+                android:maxLines="1"
+                android:inputType="numberDecimal"
+                android:textColor="@color/qq_text"
+                android:layout_marginStart="2pt"
+                android:textColorHint="@color/qq_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/QqFieldLine">
+
+            <TextView
+                style="@style/QqFieldLabel"
+                android:text="步行距离倍数" />
+
+            <EditText
+                android:id="@+id/settingWalkInflate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="end"
+                android:hint="1.3"
+                android:maxLines="1"
+                android:inputType="numberDecimal"
+                android:textColor="@color/qq_text"
+                android:layout_marginStart="2pt"
+                android:textColorHint="@color/qq_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/settingHomeGpsBtn"
+                style="@style/QqWideButton.Secondary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="定位获取" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/settingHomeAddressBtn"
+                style="@style/QqWideButton.Secondary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/gap_10"
+                android:text="按地址定位" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 未来模式：解锁 is_future 的线路方向与远期站点 -->
+    <LinearLayout
+        style="@style/QqCard"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/QqCardTitle"
+            android:text="未来线路"
+            app:drawableStartCompat="@drawable/ic_clock"
+            app:drawableTint="@color/qq_blue_dark" />
+
+        <LinearLayout style="@style/QqFieldLine">
+
+            <TextView
+                style="@style/QqFieldLabel"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="包含未开通线路" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/amapFutureModeSwitch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:contentDescription="未来线路开关" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 虚拟换乘：独立卡片 -->
+    <LinearLayout
+        style="@style/QqCard"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/QqCardTitle"
+            android:text="站外换乘"
+            app:drawableStartCompat="@drawable/ic_swap"
+            app:drawableTint="@color/qq_blue_dark" />
+
+        <LinearLayout style="@style/QqFieldLine">
+            <TextView
+                style="@style/QqFieldLabel"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="允许站外步行换乘" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/virtualTransferSwitch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:contentDescription="站外换乘开关" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 防沉迷：限制随机 / 最长路线的时长上限 -->
+    <LinearLayout
+        style="@style/QqCard"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/QqCardTitle"
+            android:text="路线时长限制"
+            app:drawableStartCompat="@drawable/ic_clock"
+            app:drawableTint="@color/qq_blue_dark" />
+
+        <LinearLayout style="@style/QqFieldLine">
+            <TextView
+                style="@style/QqFieldLabel"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="单次路线最长 4 小时" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/antiAddictionSwitch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:contentDescription="路线时长限制开关" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 更新检查 -->
+    <LinearLayout
+        style="@style/QqCard"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/QqCardTitle"
+            android:text="更新检查"
+            app:drawableStartCompat="@drawable/ic_download"
+            app:drawableTint="@color/qq_blue_dark" />
+
+        <LinearLayout style="@style/QqFieldLine">
+            <TextView
+                style="@style/QqFieldLabel"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="自动检查更新" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/settingUpdateSwitch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:contentDescription="更新检查开关" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 求职助手设置入口 -->
+    <LinearLayout
+        style="@style/QqCard"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/QqCardTitle"
+            android:text="求职助手"
+            app:drawableStartCompat="@drawable/ic_clipboard"
+            app:drawableTint="@color/qq_blue_dark" />
+
+        <Button
+            android:id="@+id/settingJdBtn"
+            style="@style/QqWideButton.Secondary"
+            android:text="打开求职设置" />
+    </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
+</LinearLayout>

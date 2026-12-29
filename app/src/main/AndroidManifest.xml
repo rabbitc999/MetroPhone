@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 旧版本写外部存储需要 -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- TCP 同步客户端需要网络权限 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- 站点打卡/最近站点需要定位权限 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- B 站空间跳转：Android 11+ 需声明才能检测哔哩哔哩客户端 -->
+    <queries>
+        <package android:name="tv.danmaku.bili" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="bilibili" />
+        </intent>
+    </queries>
+
+    <!--
+        强制竖屏：本应用所有界面都是按竖屏排版设计（图例、站点列表、瓷片栅格），
+        横屏下会出现挤压/留白，因此每个 Activity 都锁定 portrait。
+        注意：screenOrientation 只能在 <activity> 上声明，<application> 不支持，
+        新增 Activity 时别忘了同样加上这条属性。
+
+        例外：MapFullscreenActivity（全屏地图）声明为 sensor —— 它本身就是铺满
+        整屏的地图，没有别的控件会被挤压，横屏竖屏都要能全屏。该页同时声明了
+        configChanges，让转屏走 onConfigurationChanged 而不是重建 Activity
+        （重建会把 WebView 连同已画的路线一起丢掉）。
+    -->
+    <application
+        android:name=".MetroApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Subway">
+        <activity
+            android:name=".activity.MetroV2Activity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.StationDetectorActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.SettingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.LapRecordsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.ReviewChangesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.CoverageActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.AboutActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.AboutStoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.MapViewActivity"
+            android:screenOrientation="portrait" />
+        <!-- 全屏地图：唯一允许横屏的页面，见文件顶部注释 -->
+        <activity
+            android:name=".activity.MapFullscreenActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:screenOrientation="sensor"
+            android:theme="@style/Theme.Subway.Fullscreen" />
+        <activity
+            android:name=".activity.DirectionInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.CityInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.MapManageActivity"
+            android:screenOrientation="portrait" />
+        <!-- 多端同步：两台设备在局域网内互换打卡与行程 -->
+        <activity
+            android:name=".activity.SyncActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.RouteDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.StationInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.LineInfoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.CheckInActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.AddCheckInActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.CheckInFormActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.CheckInDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.EditCheckInActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.FavoriteRoutesActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.MultiStopPlanActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.CommuteActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.CommuteDistanceActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.TripHistoryActivity"
+            android:screenOrientation="portrait" />
+
+        <!-- 求职助手：JD 解析 / 评分 / AI 招呼语与定制简历 -->
+        <activity
+            android:name=".activity.JdListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.JdImportActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.JdDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.JdChatActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.JdTextActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.JdSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.CommuteHelperActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.JdResumeEditActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.JdTemplateActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 打卡拍照：临时图片文件共享 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.rabbitc.subway.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

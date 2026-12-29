@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 起终点栏：可选浅蓝通栏标题（titleText）+ 起终点选择行 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- 设计稿 head：头像/返回键在左 + 居中标题 + 右侧等量占位（标题始终居中） -->
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar"
+        android:visibility="gone">
+
+        <!-- 菜单图标固定在最左（与主界面/地图页一致），点击打开左侧抽屉 -->
+        <ImageView
+            android:id="@+id/imgTitleMenu"
+            android:layout_width="@dimen/head_icon_size"
+            android:layout_height="@dimen/head_icon_size"
+            android:padding="8dp"
+            android:contentDescription="菜单"
+            android:src="@drawable/ic_menu"
+            android:visibility="gone"
+            app:tint="@color/qq_text" />
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/QqBackIconButton"
+            android:text=""
+            android:contentDescription="返回"
+            android:visibility="gone" />
+
+        <!-- 既无头像也无返回键时的左侧占位，保证标题仍居中 -->
+        <View
+            android:id="@+id/head_left_spacer"
+            android:layout_width="@dimen/head_icon_size"
+            android:layout_height="@dimen/head_icon_size"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_head_title"
+            style="@style/QqHeadTitle" />
+
+        <!-- 右侧占位：与左侧可见元素等量补齐，保证标题居中 -->
+        <View
+            android:id="@+id/head_spacer"
+            android:layout_width="@dimen/head_icon_size"
+            android:layout_height="@dimen/head_icon_size"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/head_spacer2"
+            android:layout_width="@dimen/head_icon_size"
+            android:layout_height="@dimen/head_icon_size"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 起终点选择行：两端都没选站点时整行隐藏（详见 StartEndBar#updateSelectionVisibility） -->
+    <LinearLayout
+        android:id="@+id/selectionRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingTop="2dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tv_start"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="未选择"
+                    android:textSize="13sp"
+                    android:textColor="?attr/colorPrimary"
+                    android:gravity="center" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="→"
+                    android:textSize="12sp"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/tv_end"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="未选择"
+                    android:textSize="13sp"
+                    android:textColor="?attr/colorPrimary"
+                    android:gravity="center" />
+            </LinearLayout>
+
+            <!-- 提示信息行 -->
+            <TextView
+                android:id="@+id/tv_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:padding="6dp"
+                android:background="@drawable/bg_route_content"
+                android:textSize="11sp"
+                android:textColor="@color/qq_muted"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

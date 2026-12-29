@@ -1,0 +1,66 @@
+# ================= Android / Gradle 构建产物 =================
+.gradle/
+.kotlin/
+build/
+/captures/
+local.properties
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ================= IDE =================
+.idea/
+*.iml
+*.hprof
+.vscode/
+MetroEditor/.vs/
+
+# ================= 本机调试产物 / 中间数据 =================
+# 模拟器截图、UI hierarchy、logcat 等闭环调试产物
+.android-debug-artifacts/
+# 设计稿与预览导出的中间文件
+exports/
+# 工具脚本的输出（地图构建、截图、备份等）
+tools/out/
+/screenshots/
+
+# ================= Python =================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ================= 一键构建产物（build.sh 汇总到 dist/，整目录不入库） =================
+/dist/
+
+# ================= 地图构建产物 =================
+# 由根目录 map/ 源码编译/复制进 assets；除离线依赖 d3.min.js 外不入库
+app/src/main/assets/html/*
+!app/src/main/assets/html/d3.min.js
+app/src/main/assets/map/
+
+# ================= Node =================
+node_modules/
+
+# ================= 系统 / 编辑器杂项 =================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.pdb
+*.osm.pbf
+
+# 会话/工具本地状态
+.workbuddy/
+
+# 数据生成过程的临时缓存与删除前备份（不入库）
+.tmp_*/
+.tmp_*
+.history_removal_backup_*/
+.ocr_removal_backup_*/

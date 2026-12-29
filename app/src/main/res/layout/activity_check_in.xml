@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设计稿 10 站点打卡：当前定位入口卡 + 打卡记录卡 + 导出打卡卡 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/qq_page_bg"
+    android:fitsSystemWindows="true"
+    tools:ignore="HardcodedText,Autofill">
+
+    <LinearLayout
+        android:id="@+id/selectionPanel"
+        style="@style/QqHeadBar"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btnBack"
+            style="@style/QqBackIconButton"
+            android:text=""
+            android:contentDescription="返回" />
+
+        <TextView
+            style="@style/QqHeadTitle"
+            android:text="站点打卡" />
+
+        <View
+            android:layout_width="@dimen/head_icon_size"
+            android:layout_height="@dimen/head_icon_size" />
+    </LinearLayout>
+
+    <!-- 操作行：任务链 / 清空 / 新增（保留旧版全部功能） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:layout_marginTop="@dimen/gap_10">
+
+        <Button
+            android:id="@+id/btnPlan"
+            style="@style/QqChipButton"
+            android:layout_marginEnd="4dp"
+            android:text="任务链" />
+
+        <Button
+            android:id="@+id/btnClearAll"
+            style="@style/QqChipButton"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:text="清空" />
+
+        <Button
+            android:id="@+id/btnAdd"
+            style="@style/QqChipButton.Primary"
+            android:layout_marginStart="4dp"
+            android:text="新增" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/page_margin"
+            android:paddingEnd="@dimen/page_margin"
+            android:paddingTop="@dimen/gap_10"
+            android:paddingBottom="@dimen/page_padding_bottom">
+
+            <!-- 当前定位 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="当前定位"
+                    app:drawableStartCompat="@drawable/ic_pin"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <TextView
+                    android:id="@+id/tvCurrentCity"
+                    style="@style/QqMetaRow"
+                    android:layout_marginTop="0dp"
+                    android:text="当前城市："
+                    app:drawableStartCompat="@drawable/ic_pin"
+                    app:drawableTint="@color/qq_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnNearbyCheckIn"
+                        style="@style/QqChipButton.Primary"
+                        android:layout_marginEnd="4dp"
+                        android:text="附近站点"
+                        app:icon="@drawable/ic_radar"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/white" />
+
+                    <Button
+                        android:id="@+id/btnManualCheckIn"
+                        style="@style/QqChipButton"
+                        android:layout_marginStart="4dp"
+                        android:text="手动输入"
+                        app:icon="@drawable/ic_edit"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/qq_blue_dark" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 打卡记录 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="打卡记录"
+                    app:drawableStartCompat="@drawable/ic_clock"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <AutoCompleteTextView
+                    android:id="@+id/searchInput"
+                    style="@style/QqSearchField"
+                    android:hint="按站名查询打卡记录"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+                <LinearLayout
+                    android:id="@+id/recordContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvEmptyRecord"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_16"
+                    android:text="暂无打卡记录"
+                    android:textSize="13sp"
+                    android:textColor="@color/qq_muted"
+                    android:gravity="center"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvRecordCount"
+                    style="@style/QqMetaRow"
+                    android:text="共 0 条打卡记录"
+                    app:drawableStartCompat="@drawable/ic_info"
+                    app:drawableTint="@color/qq_muted" />
+
+                <!-- 批量删除：进入选择模式后按钮文案与行为切换（选择 → 删除所选） -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_12"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBatchDelete"
+                        style="@style/QqChipButton"
+                        android:layout_marginEnd="4dp"
+                        android:text="批量删除" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBatchCancel"
+                        style="@style/QqChipButton"
+                        android:layout_marginStart="4dp"
+                        android:text="取消"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 导出打卡 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="导出打卡"
+                    app:drawableStartCompat="@drawable/ic_download"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView
+                        style="@style/QqFieldLabel"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="最近导出" />
+
+                    <TextView
+                        android:id="@+id/tvLastExport"
+                        style="@style/QqFieldValue"
+                        android:text="未导出" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnExportAll"
+                        style="@style/QqChipButton.Primary"
+                        android:layout_marginEnd="4dp"
+                        android:text="导出全部"
+                        app:icon="@drawable/ic_upload"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/white" />
+
+                    <Button
+                        android:id="@+id/btnExportMonth"
+                        style="@style/QqChipButton"
+                        android:layout_marginStart="4dp"
+                        android:text="导出本月"
+                        app:icon="@drawable/ic_clipboard"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/qq_blue_dark" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/qq_page_bg"
+    android:fitsSystemWindows="true"
+    tools:ignore="HardcodedText"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="12dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- 详情页按头部信息、文字内容和照片列表分区展示一条打卡记录。 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="0dp"
+        tools:ignore="HardcodedText">
+    <LinearLayout
+        style="@style/QqHeadBar"
+        android:layout_marginStart="-12dp"
+        android:layout_marginEnd="-12dp"
+            android:id="@+id/selectionPanel">
+            <Button
+                android:id="@+id/btnBack"
+                style="@style/QqBackIconButton"
+                android:text=""
+            android:contentDescription="返回" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="打卡详情"
+                android:textSize="20sp"
+                android:textColor="@color/qq_text"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/btnEdit"
+                style="@style/ModeButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="编辑"
+                android:textSize="13sp"
+                android:backgroundTint="?attr/colorPrimary" />
+        </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+        style="@style/QqCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvStation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="体育西路站" />
+
+                <TextView
+                    android:id="@+id/tvMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textSize="13sp"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="广州 2026-08-22 14:30:25"
+    app:drawableStartCompat="@drawable/ic_city"
+    app:drawableTint="@color/metro_accent"
+    android:drawablePadding="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textSize="15sp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:lineSpacingExtra="3dp"
+                    tools:text="第一次来这个站"
+    app:drawableStartCompat="@drawable/ic_note"
+    app:drawableTint="@color/metro_accent"
+    android:drawablePadding="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvEssay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:padding="12dp"
+                    android:background="@color/qq_field"
+                    android:textSize="14sp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:lineSpacingExtra="4dp"
+                    android:visibility="gone"
+                    tools:text="随笔内容" />
+            </LinearLayout>
+
+            <LinearLayout
+        style="@style/QqCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="照片"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="?attr/colorOnSurface"
+    app:drawableStartCompat="@drawable/ic_image"
+    app:drawableTint="@color/metro_accent"
+    android:drawablePadding="8dp"/>
+
+                    <Button
+                        android:id="@+id/btnAddImage"
+                        style="@style/ModeButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="添加照片"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/qq_blue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/imageContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+</LinearLayout>

@@ -1,0 +1,122 @@
+package com.rabbitc.subway.utils
+
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.os.Build
+import android.view.MenuItem
+import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.rabbitc.subway.R
+import com.rabbitc.subway.activity.CityInfoActivity
+import com.rabbitc.subway.activity.MainActivity
+import com.rabbitc.subway.activity.MapViewActivity
+
+/** 查询 / 地图 / 城市详情三个顶层页面的通用底部导航。 */
+class BottomNavHelper private constructor() {
+
+    companion object {
+        /**
+         * attach。
+         *
+         * @param activity 宿主 Activity
+         * @param selectedItemId 选中条目id 参数
+         */
+        @JvmStatic
+        fun attach(activity: AppCompatActivity, selectedItemId: Int) {
+            val nav: BottomNavigationView? = activity.findViewById(R.id.bottomNav)
+            if (nav == null) {
+                return
+            }
+            // 三个 tab 是三个 Activity，点一下整页就换掉了。底栏如果还播按下涟漪和选中态动画，
+            // 就会在换页的一瞬间看到按钮跳一下。这里把涟漪直接设为透明，并在选中后把
+            // item 上可能跑着的视图动画全部取消/跳到终态。
+            nav.setItemRippleColor(ColorStateList.valueOf(Color.TRANSPARENT))
+            nav.selectedItemId = selectedItemId
+            settleItemAnimations(nav)
+            nav.setOnItemSelectedListener { item -> onItemSelected(activity, selectedItemId, item) }
+        }
+
+        /** 把底栏 item 上残留的视图动画立刻收尾，避免换页后还在缩放/位移。 */
+        private fun settleItemAnimations(nav: BottomNavigationView) {
+            nav.post {
+                for (i in 0 until nav.childCount) {
+                    val item = nav.getChildAt(i)
+                    item.animate().cancel()
+                    item.jumpDrawablesToCurrentState()
+                    if (item !is ViewGroup) {
+                        continue
+                    }
+                    for (j in 0 until item.childCount) {
+                        val child = item.getChildAt(j)
+                        child.animate().cancel()
+                        child.jumpDrawablesToCurrentState()
+                    }
+                }
+            }
+        }
+
+        /**
+         * 列表项选中回调。
+         *
+         * @param activity 宿主 Activity
+         * @param selectedItemId 选中条目id 参数
+         * @param item 列表项
+         * @return 是否满足条件
+         */
+        private fun onItemSelected(
+            activity: AppCompatActivity,
+            selectedItemId: Int,
+            item: MenuItem
+        ): Boolean {
+            val id = item.itemId
+            if (id == selectedItemId) {
+                return true
+            }
+
+            val target: Class<*>
+            if (id == R.id.nav_map) {
+                target = MapViewActivity::class.java
+            } else if (id == R.id.nav_city) {
+                target = CityInfoActivity::class.java
+            } else {
+                target = MainActivity::class.java
+            }
+
+            if (target == activity.javaClass) {
+                return true
+            }
+
+            val intent = Intent(activity, target)
+            if (target == CityInfoActivity::class.java) {
+                // 底栏进来的城市详情是顶层页：标题栏不要返回箭头，返回键也不该退出到别的 tab 底下
+                intent.putExtra(CityInfoActivity.EXTRA_AS_TAB, true)
+            }
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            // 三个顶层页之间是平级切换，不该有转场动画：直接瞬切。
+            // FLAG_ACTIVITY_NO_ANIMATION 管新页面进入，overridePendingTransition 管旧页面退出。
+            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            activity.startActivity(intent)
+            disableTransition(activity)
+            activity.finish()
+            return true
+        }
+
+        /**
+         * 关掉当前页的进出场动画。
+         * <p>
+         * Android 14（API 34）起 {@code overridePendingTransition} 已废弃，改用
+         * {@code overrideActivityTransition}；两个都置 0 才能做到底栏切换完全不闪。
+         * </p>
+         */
+        private fun disableTransition(activity: AppCompatActivity) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                activity.overrideActivityTransition(AppCompatActivity.OVERRIDE_TRANSITION_OPEN, 0, 0)
+                activity.overrideActivityTransition(AppCompatActivity.OVERRIDE_TRANSITION_CLOSE, 0, 0)
+            } else {
+                activity.overridePendingTransition(0, 0)
+            }
+        }
+    }
+}

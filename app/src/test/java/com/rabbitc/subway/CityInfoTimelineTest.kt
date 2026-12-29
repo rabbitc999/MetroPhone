@@ -1,0 +1,69 @@
+package com.rabbitc.subway
+
+import com.rabbitc.subway.data.DataCache
+import com.rabbitc.subway.data.DataParser
+import com.rabbitc.subway.utils.LegendBuilder
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+
+/** 城市详情页按时间轴区分线路：现有线路、纯规划线路、未来变化标签的口径。 */
+class CityInfoTimelineTest {
+    private val cache = DataCache.getInstance()
+
+    /**
+     * 清空内存与磁盘缓存。
+     */
+    @After
+    fun clearCache() {
+        cache.clear()
+    }
+
+    /**
+     * beijing线路列表splits当前与planned线路。
+     */
+    @Test
+    @Throws(Exception::class)
+    fun beijingLineListSplitsCurrentAndPlannedLines() {
+        val file = File("../map/json/北京地铁.json")
+        val json = String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8)
+        cache.jsonData = json
+        DataParser.parse()
+
+        // 1 号线、13 号线有现在里程；22 号线、京雄快线在 1.3.6 取消 future 标记后也计入现有里程。
+        assertTrue(LegendBuilder.hasCurrentLength(cache, "B1"))
+        assertTrue(LegendBuilder.hasCurrentLength(cache, "B13"))
+        assertTrue(LegendBuilder.hasCurrentLength(cache, "B22"))
+        assertTrue(LegendBuilder.hasCurrentLength(cache, "R1"))
+        assertTrue(LegendBuilder.hasFutureLength(cache, "B22"))
+        assertTrue(LegendBuilder.hasFutureLength(cache, "R1"))
+
+        // 现有线路上的未来变化标签：B1 延长、B13 缩减、B2 不变。
+        assertEquals("未来延伸", LegendBuilder.futureChangeTag(cache, "B1"))
+        assertEquals("未来缩减", LegendBuilder.futureChangeTag(cache, "B13"))
+        assertNull(LegendBuilder.futureChangeTag(cache, "B2"))
+    }
+
+    /**
+     * guangzhouremoveddirectionsarereported作为未来shrink。
+     */
+    @Test
+    @Throws(Exception::class)
+    fun guangzhouRemovedDirectionsAreReportedAsFutureShrink() {
+        val file = File("../map/json/广州地铁.json")
+        val json = String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8)
+        cache.jsonData = json
+        DataParser.parse()
+
+        // 3 号线现在有天河客运站支线、未来撤销；10 号线未来延伸到杨箕东。
+        assertTrue(LegendBuilder.hasCurrentLength(cache, "G3"))
+        assertTrue(LegendBuilder.hasFutureLength(cache, "G3"))
+        assertEquals("未来缩减", LegendBuilder.futureChangeTag(cache, "G3"))
+        assertEquals("未来延伸", LegendBuilder.futureChangeTag(cache, "G10"))
+    }
+}

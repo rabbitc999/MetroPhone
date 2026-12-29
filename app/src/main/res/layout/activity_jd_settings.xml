@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 求职设置：AI 端点 / 评分口径 / 个人信息与求职期望 / 简历主稿 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/qq_page_bg"
+    android:fitsSystemWindows="true"
+    tools:ignore="HardcodedText">
+
+    <LinearLayout
+        style="@style/QqHeadBar"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/jdSetBackBtn"
+            style="@style/QqBackIconButton"
+            android:text=""
+            android:contentDescription="返回" />
+
+        <TextView
+            style="@style/QqHeadTitle"
+            android:text="求职设置" />
+
+        <TextView
+            android:id="@+id/jdSetSaveBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/gap_12"
+            android:paddingEnd="@dimen/gap_4"
+            android:paddingTop="@dimen/gap_8"
+            android:paddingBottom="@dimen/gap_8"
+            android:text="保存"
+            android:textColor="@color/qq_blue_dark"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/page_margin"
+            android:paddingEnd="@dimen/page_margin"
+            android:paddingBottom="@dimen/page_padding_bottom">
+
+            <!-- AI 端点 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="AI 接口"
+                    app:drawableStartCompat="@drawable/ic_key"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/QqFormLabel"
+                        android:text="API-KEY" />
+
+                    <EditText
+                        android:id="@+id/edKey"
+                        style="@style/QqFormInput"
+                        android:hint="sk-…"
+                        android:inputType="textPassword" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/QqFormLabel"
+                        android:text="接口地址" />
+
+                    <EditText
+                        android:id="@+id/edBaseUrl"
+                        style="@style/QqFormInput"
+                        android:hint="https://api.deepseek.com" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/QqFormLabel"
+                        android:text="模型" />
+
+                    <EditText
+                        android:id="@+id/edModel"
+                        style="@style/QqFormInput"
+                        android:hint="deepseek-flash" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 评分口径 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="评分规则"
+                    app:drawableStartCompat="@drawable/ic_chart"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="通勤满分" />
+
+                    <EditText
+                        android:id="@+id/edCommuteFull"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="20"
+                        android:layout_marginEnd="2pt" />
+
+                    <TextView style="@style/QqFormLabel" android:text="待遇满分" />
+
+                    <EditText
+                        android:id="@+id/edBenefitFull"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="40" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="薪资满分" />
+
+                    <EditText
+                        android:id="@+id/edSalaryMax"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="20"
+                        android:layout_marginEnd="2pt" />
+
+                    <TextView style="@style/QqFormLabel" android:text="附加满分" />
+
+                    <EditText
+                        android:id="@+id/edExtraFull"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="10" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="零分分钟" />
+
+                    <EditText
+                        android:id="@+id/edCommuteZero"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="180"
+                        android:layout_marginEnd="2pt" />
+
+                    <TextView style="@style/QqFormLabel" android:text="薪资满分K" />
+
+                    <EditText
+                        android:id="@+id/edSalaryFullK"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="20" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="直接投" />
+
+                    <EditText
+                        android:id="@+id/edTierDirect"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="80"
+                        android:layout_marginEnd="2pt"/>
+
+                    <TextView style="@style/QqFormLabel" android:text="重点投" />
+
+                    <EditText
+                        android:id="@+id/edTierKey"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="70" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="可投" />
+
+                    <EditText
+                        android:id="@+id/edTierMaybe"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="55"
+                        android:layout_marginEnd="2pt" />
+
+                    <TextView style="@style/QqFormLabel" android:text="观望" />
+
+                    <EditText
+                        android:id="@+id/edTierWatch"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="50" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvScoreSummary"
+                    style="@style/QqMetaRow"
+                    android:text="满分 90 分"
+                    app:drawableStartCompat="@drawable/ic_chart"
+                    app:drawableTint="@color/qq_muted" />
+
+                <Button
+                    android:id="@+id/btnResetScoring"
+                    style="@style/QqChipButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="恢复默认" />
+            </LinearLayout>
+
+            <!-- 经验折损曲线（与通勤同思路：差值越大折得越狠） -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="经验折损"
+                    app:drawableStartCompat="@drawable/ic_ruler"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="最多折损" />
+
+                    <EditText
+                        android:id="@+id/edExpPenaltyMax"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="0.4"
+                        android:layout_marginEnd="2pt" />
+
+                    <TextView style="@style/QqFormLabel" android:text="全折差值" />
+
+                    <EditText
+                        android:id="@+id/edExpGapZero"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="5" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="曲线陡度" />
+
+                    <EditText
+                        android:id="@+id/edExpAlpha"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="0.35"
+                        android:layout_marginEnd="2pt" />
+
+                    <TextView style="@style/QqFormLabel" android:text="未知年限" />
+
+                    <EditText
+                        android:id="@+id/edExpUnknown"
+                        style="@style/QqFormInput"
+                        android:inputType="numberDecimal"
+                        android:hint="1" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvExpSummary"
+                    style="@style/QqMetaRow"
+                    android:text="差 1 年 ×0.90 · 差 3 年 ×0.70 · 差 5 年 ×0.60"
+                    app:drawableStartCompat="@drawable/ic_ruler"
+                    app:drawableTint="@color/qq_muted" />
+            </LinearLayout>
+
+            <!-- 个人信息 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="个人信息"
+                    app:drawableStartCompat="@drawable/ic_people"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="姓名" />
+
+                    <EditText
+                        android:id="@+id/edName"
+                        style="@style/QqFormInput"
+                        android:hint="姓名"
+                        android:layout_marginEnd="2pt" />
+
+                    <TextView style="@style/QqFormLabel" android:text="学历" />
+
+                    <EditText
+                        android:id="@+id/edDegree"
+                        style="@style/QqFormInput"
+                        android:hint="本科" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="电话" />
+
+                    <EditText
+                        android:id="@+id/edPhone"
+                        style="@style/QqFormInput"
+                        android:inputType="phone"
+                        android:hint="手机号" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="邮箱" />
+
+                    <EditText
+                        android:id="@+id/edEmail"
+                        style="@style/QqFormInput"
+                        android:inputType="textEmailAddress"
+                        android:hint="邮箱" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="专业" />
+
+                    <EditText
+                        android:id="@+id/edMajor"
+                        style="@style/QqFormInput"
+                        android:hint="计算机科学与技术" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="毕业年" />
+
+                    <EditText
+                        android:id="@+id/edGradYear"
+                        style="@style/QqFormInput"
+                        android:inputType="number"
+                        android:hint="2026" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="工作经验" />
+
+                    <EditText
+                        android:id="@+id/edWorkYears"
+                        style="@style/QqFormInput"
+                        android:hint="应届 / xx年" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 求职期望（评分匹配口径） -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="求职期望"
+                    app:drawableStartCompat="@drawable/ic_star"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="期望城市" />
+
+                    <EditText
+                        android:id="@+id/edExpectCity"
+                        style="@style/QqFormInput"
+                        android:hint="深圳"
+                        android:layout_marginEnd="2pt"/>
+
+                    <TextView style="@style/QqFormLabel" android:text="期望薪资" />
+
+                    <EditText
+                        android:id="@+id/edExpectSalary"
+                        style="@style/QqFormInput"
+                        android:hint="10-20K" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="期望经验" />
+
+                    <EditText
+                        android:id="@+id/edExpectExperience"
+                        style="@style/QqFormInput"
+                        android:hint="1-3年"
+                        android:layout_marginEnd="2pt"/>
+
+                    <TextView style="@style/QqFormLabel" android:text="期望学历" />
+
+                    <EditText
+                        android:id="@+id/edExpectEducation"
+                        style="@style/QqFormInput"
+                        android:hint="本科" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="关键词" />
+
+                    <EditText
+                        android:id="@+id/edExpectKeywords"
+                        style="@style/QqFormInput"
+                        android:hint="嵌入式" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="偏好行业" />
+
+                    <EditText
+                        android:id="@+id/edIndustries"
+                        style="@style/QqFormInput"
+                        android:hint="智能硬件,消费电子,机器人" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView style="@style/QqFormLabel" android:text="偏好标签" />
+
+                    <EditText
+                        android:id="@+id/edTags"
+                        style="@style/QqFormInput"
+                        android:hint="双休,五险一金,带薪年假" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 简历结构：工作/教育/项目自定义，可一键生成主稿 -->
+            <LinearLayout
+                android:id="@+id/jdResumeStructRow"
+                style="@style/QqCard"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/row_icon_size"
+                    android:layout_height="@dimen/row_icon_size"
+                    android:background="@drawable/bg_drawer_row_icon"
+                    android:padding="5dp"
+                    android:src="@drawable/ic_edit"
+                    app:tint="@color/qq_blue_dark"
+                    android:contentDescription="" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/head_gap"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="简历结构"
+                        android:textColor="@color/qq_text"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:contentDescription="" />
+            </LinearLayout>
+
+            <!-- 简历主稿 -->
+            <LinearLayout
+                android:id="@+id/jdResumeMainRow"
+                style="@style/QqCard"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/row_icon_size"
+                    android:layout_height="@dimen/row_icon_size"
+                    android:background="@drawable/bg_drawer_row_icon"
+                    android:padding="5dp"
+                    android:src="@drawable/ic_note"
+                    app:tint="@color/qq_blue_dark"
+                    android:contentDescription="" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/head_gap"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="简历主稿"
+                        android:textColor="@color/qq_text"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvResumeMainHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/qq_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:contentDescription="" />
+            </LinearLayout>
+
+            <!-- 模板与规则：JD 解析规则、招呼语模板、AI 提示词 -->
+            <LinearLayout
+                android:id="@+id/jdTemplateRow"
+                style="@style/QqCard"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/row_icon_size"
+                    android:layout_height="@dimen/row_icon_size"
+                    android:background="@drawable/bg_drawer_row_icon"
+                    android:padding="5dp"
+                    android:src="@drawable/ic_layers"
+                    app:tint="@color/qq_blue_dark"
+                    android:contentDescription="" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/head_gap"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="模板与规则"
+                        android:textColor="@color/qq_text"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:contentDescription="" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:layout_marginTop="2dp"
+    android:layout_marginBottom="6dp"
+    android:background="@drawable/bg_record_tile"
+    tools:ignore="HardcodedText"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- 批量删除的勾选框：平时隐藏，点批量删除进入选择模式后显示 -->
+    <CheckBox
+        android:id="@+id/cbCheckInSelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- 打卡图片缩略图（无图时隐藏） -->
+    <ImageView
+        android:id="@+id/ivCheckInImage"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:scaleType="centerCrop"
+        android:contentDescription="打卡图片"
+        android:visibility="gone"
+        tools:src="@android:drawable/ic_menu_gallery"
+        tools:visibility="visible" />
+
+    <!-- 站点与时间信息 -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvCheckInCity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="?attr/colorPrimary"
+            android:textStyle="bold"
+            tools:text="广州"
+    app:drawableStartCompat="@drawable/ic_city"
+    app:drawableTint="@color/metro_accent"
+    android:drawablePadding="8dp"/>
+
+        <TextView
+            android:id="@+id/tvStationName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="体育西路站" />
+
+        <TextView
+            android:id="@+id/tvCheckInTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textSize="12sp"
+            android:textColor="@color/qq_muted"
+            tools:text="2026-08-22 14:30:25" />
+
+        <!-- 打卡日期（与打卡时间不同时显示） -->
+        <TextView
+            android:id="@+id/tvCheckInDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textSize="12sp"
+            android:textColor="@color/qq_blue_dark"
+            android:visibility="gone"
+            tools:text="2026-08-20"
+            tools:visibility="visible"
+    app:drawableStartCompat="@drawable/ic_calendar"
+    app:drawableTint="@color/metro_accent"
+    android:drawablePadding="8dp"/>
+
+        <!-- 备注 -->
+        <TextView
+            android:id="@+id/tvCheckInNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textSize="12sp"
+            android:textColor="?attr/colorOnSurface"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:visibility="gone"
+            tools:text="第一次来这个站"
+            tools:visibility="visible"
+    app:drawableStartCompat="@drawable/ic_note"
+    app:drawableTint="@color/metro_accent"
+    android:drawablePadding="8dp"/>
+
+    </LinearLayout>
+
+    <!-- 站点与时间信息 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:orientation="vertical">
+        <!-- 修改按钮 -->
+        <TextView
+            android:id="@+id/btnEdit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:minHeight="36dp"
+            android:gravity="center"
+            android:padding="6dp"
+            android:text="修改"
+            android:textSize="12sp"
+            android:textColor="@color/qq_blue_dark"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+        <!-- 删除按钮 -->
+        <TextView
+            android:id="@+id/btnDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:minHeight="36dp"
+            android:gravity="center"
+            android:padding="6dp"
+            android:text="删除"
+            android:textSize="12sp"
+            android:textColor="@color/qq_danger"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+    </LinearLayout>
+</LinearLayout>

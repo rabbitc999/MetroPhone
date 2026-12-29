@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainDrawer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/qq_page_bg"
+    android:fitsSystemWindows="true"
+    tools:ignore="HardcodedText,Autofill,LabelFor,ButtonStyle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <!-- head func：左菜单图标 + 标题地图+ 中间搜索胶囊（左右留白相等，真正居中）+ 右侧网格入口 -->
+    <RelativeLayout
+        style="@style/QqHeadBar"
+       >
+
+        <ImageView
+            android:id="@+id/imgTitleMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="@dimen/card_gap"
+            android:padding="8dp"
+            android:contentDescription="菜单"
+            android:src="@drawable/ic_menu"
+            app:tint="@color/qq_text" />
+
+        <EditText
+            android:id="@+id/searchInput"
+            style="@style/QqSearchField"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/head_icon_size"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="50dp"
+            android:layout_marginEnd="40dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
+            android:hint="搜索线路或站点"
+            android:imeOptions="actionSearch"
+            android:inputType="text" />
+
+        <FrameLayout
+            android:id="@+id/btnMapGrid"
+            android:layout_width="@dimen/head_icon_size"
+            android:layout_height="@dimen/head_icon_size"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_grid"
+                app:tint="@color/qq_text" />
+        </FrameLayout>
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/qq_page_bg"
+        android:fillViewport="true"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:paddingTop="0dp"
+        android:paddingBottom="@dimen/page_padding_bottom">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 地图信息卡 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:layout_marginStart="@dimen/page_margin"
+                android:layout_marginEnd="@dimen/page_margin"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/gap_10">
+                    <TextView
+                        style="@style/QqCardTitle"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="0dp"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_weight="1"
+                        android:text="地图信息"
+                        app:drawableStartCompat="@drawable/ic_map"
+                        app:drawableTint="@color/qq_blue_dark" />
+                    <Button
+                        style="@style/QqWideButton.Secondary"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="0dp"
+                        android:id="@+id/btnFullScreen"
+                        android:layout_width="80dp"
+                        android:layout_height="35dp"
+                        android:layout_gravity="center_vertical"
+                        android:text="全屏"/>
+                </LinearLayout>
+                <com.rabbitc.subway.view.SubwayMapView
+                    android:id="@+id/subwayMapView"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_map_area"
+                    android:padding="3dp" />
+            </LinearLayout>
+
+            <!-- 线路图例卡 -->
+            <LinearLayout
+                style="@style/QqCard"
+                android:layout_marginStart="@dimen/page_margin"
+                android:layout_marginEnd="@dimen/page_margin"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/QqCardTitle"
+                    android:text="线路图例"
+                    app:drawableStartCompat="@drawable/ic_list"
+                    app:drawableTint="@color/qq_blue_dark" />
+
+                <com.rabbitc.subway.widget.LegendListView
+                    android:id="@+id/legendListView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/bottom_nav" />
+    </LinearLayout>
+
+    <!-- 可拖动悬浮 Tip：点击弹窗显示当前起终点，并提供重置路线 / 路线详情 -->
+    <com.rabbitc.subway.widget.DragTipView
+        android:id="@+id/mapTipBubble"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="64dp"
+        android:layout_marginEnd="12dp"
+        android:alpha="0.88"
+        android:background="@drawable/bg_tip_bubble">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="9dp"
+            android:src="@drawable/ic_info"
+            app:tint="@color/qq_pink_dark"
+            android:contentDescription="路线信息" />
+    </com.rabbitc.subway.widget.DragTipView>
+</FrameLayout>
+
+    <include layout="@layout/include_drawer_panel" />
+</androidx.drawerlayout.widget.DrawerLayout>
