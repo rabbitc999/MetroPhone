@@ -145,7 +145,7 @@
                         android:text="—" />
                 </LinearLayout>
                 <LinearLayout style="@style/QqTile" android:layout_marginStart="4dp">
-                    <TextView style="@style/QqSummaryTileLabel" android:text="小交路数量" />
+                    <TextView style="@style/QqSummaryTileLabel" android:text="支线数量" />
                     <TextView
                         android:id="@+id/tvShortTurnCount"
                         style="@style/QqSummaryTileValue"

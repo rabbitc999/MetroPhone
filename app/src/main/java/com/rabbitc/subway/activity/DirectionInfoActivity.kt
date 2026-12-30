@@ -286,7 +286,7 @@ class DirectionInfoActivity : BaseActivity() {
         tvOpenYear?.text = openYear
         tvMaxSpeed?.text = if (maxSpeed > 0) "$maxSpeed km/h" else "未知"
 
-        // 计算小交路数量：按当前时间轴可见的方向统计（未来模式下支线撤销的线路不再算交路）
+        // 计算支线数量：按当前时间轴可见的方向统计（未来模式下支线撤销的线路不再算支线）
         val shortTurnSets = LineTagUtils.shortTurnStationSets(
             LineTagUtils.visibleDirections(lineInfo))
         tvShortTurnCount?.text = if (shortTurnSets.size > 0) shortTurnSets.size.toString() + " 条" else "无"
@@ -835,11 +835,11 @@ class DirectionInfoActivity : BaseActivity() {
         if (java.lang.Boolean.TRUE.equals(cache.lineHasFastMap?.get(selectedLineId))) tags.add("有快车")
         if (java.lang.Boolean.TRUE.equals(cache.lineSpecialMap?.get(selectedLineId))) tags.add("单独计费")
 
-        // 分段运营 / 有交路必须按当前时间轴重算：只按现在方向算会在未来模式下误判
+        // 分段运营 / 有支线必须按当前时间轴重算：只按现在方向算会在未来模式下误判
         // （广州 12 号线未来已贯通、3 号线未来支线撤销，都不该再挂这两个标签）。
         val visibleDirs = LineTagUtils.visibleDirections(lineInfo)
         if (LineTagUtils.isSegmented(visibleDirs)) tags.add("分段运营")
-        if (LineTagUtils.hasShortTurn(visibleDirs)) tags.add("有交路")
+        if (LineTagUtils.hasShortTurn(visibleDirs)) tags.add("有支线")
 
         // 为每个标签 inflate 设计稿 .tag 软蓝胶囊（不再用代码画 GradientDrawable / 硬编码色）
         for (tagText in tags) {

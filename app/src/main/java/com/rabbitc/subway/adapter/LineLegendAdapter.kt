@@ -255,7 +255,7 @@ class LineLegendAdapter(
             "分段运营" -> ContextCompat.getColor(context, R.color.qq_warn)
             "有快车" -> ContextCompat.getColor(context, R.color.qq_blue)
             "环线" -> ContextCompat.getColor(context, R.color.qq_blue_dark)
-            "有交路" -> ContextCompat.getColor(context, R.color.qq_blue)
+            "有支线" -> ContextCompat.getColor(context, R.color.qq_blue)
             "未来延伸" -> ContextCompat.getColor(context, R.color.qq_blue)
             "未来缩减" -> ContextCompat.getColor(context, R.color.qq_warn)
             "未来撤销" -> ContextCompat.getColor(context, R.color.qq_danger)

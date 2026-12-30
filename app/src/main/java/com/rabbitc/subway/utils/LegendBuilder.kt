@@ -98,14 +98,14 @@ class LegendBuilder {
                 if (java.lang.Boolean.TRUE == hasLoop) tagsList.add("环线")
                 if (java.lang.Boolean.TRUE == hasFast) tagsList.add("有快车")
 
-                // 分段运营 / 有交路按当前时间轴重算：
-                // 广州 12 号线未来贯通后不再分段，3 号线未来支线撤销后不再有交路。
+                // 分段运营 / 有支线按当前时间轴重算：
+                // 广州 12 号线未来贯通后不再分段，3 号线未来支线撤销后不再有支线。
                 val metroData: MetroData? = cache.metroData
                 if (metroData != null && metroData.lines != null) {
                     val lineInfo: Line? = metroData.lines!![lineId]
                     val visibleDirs: List<Direction> = LineTagUtils.visibleDirections(lineInfo, futureTimeline)
                     if (LineTagUtils.isSegmented(visibleDirs)) tagsList.add("分段运营")
-                    if (LineTagUtils.hasShortTurn(visibleDirs)) tagsList.add("有交路")
+                    if (LineTagUtils.hasShortTurn(visibleDirs)) tagsList.add("有支线")
                 }
 
                 val curLen = cache.lineTotalLengthMapWithoutFuture?.get(lineId)
