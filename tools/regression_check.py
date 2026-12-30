@@ -237,7 +237,7 @@ SCENARIO_DIR = APP / "src/test/resources/jdchat/scenarios"
 # 具名回归矩阵：每条对应 CompactionResilienceTest 里的一个真实失败模式。
 REQUIRED_REGRESSIONS = {f"JD-CHAT-{i:03d}" for i in range(1, 8)}
 # 单测基线须与 AGENTS.md 与 JUnit XML 实际条数三方一致，防止文档补丁式追加导致口径漂移。
-APP_TEST_COUNT = 211
+APP_TEST_COUNT = 216
 
 
 def check_version_consistency() -> None:

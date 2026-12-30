@@ -67,7 +67,7 @@ sh ci.sh                                      # CI 门禁 9 步（--online 允�
 ```
 
 - CI 门禁 `.github/workflows/ci.yml` 跑 `sh ci.sh --online`（底层 `tools/regression_check.py --no-build`），覆盖线网数据一致性、深圳路线基线、地图构建与语法、已删功能残留、资源引用、录制语料、JVM 单测、版本与单测口径及具名回归矩阵；本地完整回归再加 full debug/release 构建与 APK 内容核对，开始前先运行 `node map/build.mjs` 备好生成资源。
-- 单测基线 211 项，0 失败 / 2 跳过，跳过的两项需真实 API Key；具名回归 `JD-CHAT-001…007`。APK 必须 18 城齐全、0 瓦片 / 0 ML Kit。警告 `MultiStopPlanActivity 未经检查`、`已过时 API` 可忽略。
+- 单测基线 216 项，0 失败 / 2 跳过，跳过的两项需真实 API Key；具名回归 `JD-CHAT-001…007`。APK 必须 18 城齐全、0 瓦片 / 0 ML Kit。警告 `MultiStopPlanActivity 未经检查`、`已过时 API` 可忽略。
 - 改了 `map/src/*.ts` 没生效时构建会由 `buildMapAssets` 自动重编译；本地预览前先跑 `node map/build.mjs`，别直接改 `assets/html/map.js`，它是生成产物，不入库。
 
 ## 6. 版本与发布

@@ -13,12 +13,12 @@ import java.util.Stack
 /**
  * 线路标签计算工具类（按当前时间轴）。
  *
- * <p>有支线、分段运营这两个标签描述的是**当前这张线网**的形态：
+ * <p>有支线、分段运营这两个标签描述的是**当前这张线网**的形态，按连通性分层判定：
+ * 站点图存在多个连通分量时为分段运营，同一分量内比主线更短且与主线共享站的交路才算支线。
  * <ul>
  *   <li>广州 3 号线：现在有 20 站的支线交路，未来支线撤销（{@code is_future_removed}）后只剩一条贯通线，
  *       所以现在模式有有支线、未来模式没有；</li>
- *   <li>广州 12 号线：现在由两段互不连通的线段分段运营，未来贯通（{@code is_future}）后是一条连续线路，
- *       所以现在模式有分段运营、未来模式没有。</li>
+ *   <li>天津 4 号线：小街—西站与东南角—新兴村两段互不连通，属于分段运营而非支线。</li>
  * </ul>
  * 只按现在的方向算会在这类线路上出错，因此标签一律用本类的可见方向重新计算。
  * </p>
@@ -110,59 +110,17 @@ class LineTagUtils private constructor() {
         }
 
         /**
-         * 统计小交路（短交路）的站点集合，按站点集合去重。
+         * 建立可见方向的站点邻接图。
          *
-         * <p>判定口径：可见方向中站点数少于最长方向的、且非快车的方向视为小交路。
-         * 环线正反两向站序相同、镜像方向站点集合相同，因此用 {@code Set<Set<String>>} 去重。</p>
+         * <p>用相邻站边建无向图，环线（首尾同站）补齐闭合边。分段运营与支线判定共用这张图，
+         * 保证两个标签的连通性口径一致。</p>
          *
          * @param visible 可见方向列表，通常来自 {@link #visibleDirections(Line)}
-         * @return 小交路站点集合；没有小交路时返回空集合
+         * @return 站名到相邻站名集合的映射；站名为空时不建边
          */
-        @JvmStatic
-        fun shortTurnStationSets(visible: List<Direction>?): MutableSet<MutableSet<String>> {
-            val result = HashSet<MutableSet<String>>()
-            if (visible == null || visible.isEmpty()) return result
-            var maxStationCount = 0
-            for (dir in visible) {
-                val count = dir.station?.size ?: 0
-                if (count > maxStationCount) maxStationCount = count
-            }
-            for (dir in visible) {
-                val count = dir.station?.size ?: 0
-                if (count >= maxStationCount || count == 0) continue
-                val stationSet = HashSet<String>()
-                for (ds in dir.station ?: emptyList<DirectionStation>()) {
-                    val name = ds.name ?: continue
-                    stationSet.add(name)
-                }
-                if (stationSet.isNotEmpty()) result.add(stationSet)
-            }
-            return result
-        }
-
-        /**
-         * 判断当前时间轴下是否存在小交路。
-         *
-         * @param visible 可见方向列表
-         * @return 存在站点数少于最长方向的可见方向时为 {@code true}
-         */
-        @JvmStatic
-        fun hasShortTurn(visible: List<Direction>?): Boolean {
-            return shortTurnStationSets(visible).isNotEmpty()
-        }
-
-        /**
-         * 判断当前时间轴下线路是否分段运营（站点图存在多个连通分量）。
-         *
-         * <p>用可见方向的相邻站边建无向图后做一次连通分量计数；环线（首尾同站）补齐闭合边。</p>
-         *
-         * @param visible 可见方向列表
-         * @return 连通分量多于一个时为 {@code true}
-         */
-        @JvmStatic
-        fun isSegmented(visible: List<Direction>?): Boolean {
-            if (visible == null || visible.isEmpty()) return false
+        private fun buildAdjacency(visible: List<Direction>?): MutableMap<String, MutableSet<String>> {
             val adj = HashMap<String, MutableSet<String>>()
+            if (visible == null) return adj
             for (dir in visible) {
                 val stations = dir.station ?: continue
                 for (i in 0 until (stations.size - 1)) {
@@ -182,25 +140,123 @@ class LineTagUtils private constructor() {
                     }
                 }
             }
-            if (adj.isEmpty()) return false
+            return adj
+        }
 
+        /**
+         * 求站点邻接图的连通分量。
+         *
+         * @param adj 站点邻接图
+         * @return 各连通分量的站名集合；空图返回空列表
+         */
+        private fun connectedComponents(adj: Map<String, MutableSet<String>>): MutableList<MutableSet<String>> {
             val visited = HashSet<String>()
-            var components = 0
+            val components = ArrayList<MutableSet<String>>()
             for (station in adj.keys) {
-                if (visited.contains(station)) continue
-                components++
-                if (components > 1) return true
+                if (!visited.add(station)) continue
+                val component = HashSet<String>()
                 val stack = Stack<String>()
                 stack.push(station)
-                visited.add(station)
                 while (!stack.isEmpty()) {
                     val current = stack.pop()
+                    component.add(current)
                     for (neighbor in adj[current] ?: Collections.emptySet()) {
                         if (visited.add(neighbor)) stack.push(neighbor)
                     }
                 }
+                components.add(component)
             }
-            return false
+            return components
+        }
+
+        /**
+         * 取方向上的非空站名集合，用于主线与支线的交集比较。
+         *
+         * @param dir 方向对象，可为 {@code null}
+         * @return 非空站名集合
+         */
+        private fun stationNames(dir: Direction?): MutableSet<String> {
+            val names = HashSet<String>()
+            for (ds in dir?.station ?: emptyList<DirectionStation>()) {
+                val name = ds.name ?: continue
+                names.add(name)
+            }
+            return names
+        }
+
+        /**
+         * 统计支线的站点集合，按站点集合去重。
+         *
+         * <p>判定按连通分量分层：先用可见方向建站点图求连通分量，每个分量内站点数最多的交路
+         * 视为主线，其余严格更短且与主线至少共享一站的交路才算支线。这样分段运营中互不连通、
+         * 长短不一的区间不会被误判为支线，而共线分岔或单站衔接的支线仍能识别。
+         * 正反方向站点集合相同，去重后同一条支线只计一次。</p>
+         *
+         * @param visible 可见方向列表，通常来自 {@link #visibleDirections(Line)}
+         * @return 支线站点集合；没有支线时返回空集合
+         */
+        @JvmStatic
+        fun shortTurnStationSets(visible: List<Direction>?): MutableSet<MutableSet<String>> {
+            val result = HashSet<MutableSet<String>>()
+            if (visible == null || visible.isEmpty()) return result
+            val components = connectedComponents(buildAdjacency(visible))
+            for (component in components) {
+                val local = ArrayList<Direction>()
+                for (dir in visible) {
+                    val stations = dir.station ?: continue
+                    if (stations.isEmpty()) continue
+                    val first = stations[0].name ?: continue
+                    if (component.contains(first)) local.add(dir)
+                }
+                if (local.size <= 1) continue
+
+                var main: Direction? = null
+                var mainCount = 0
+                for (dir in local) {
+                    val count = dir.station?.size ?: 0
+                    if (count > mainCount) {
+                        mainCount = count
+                        main = dir
+                    }
+                }
+                val mainStations = stationNames(main)
+                if (mainStations.isEmpty()) continue
+
+                for (dir in local) {
+                    val count = dir.station?.size ?: 0
+                    if (count >= mainCount || count == 0) continue
+                    val stationSet = stationNames(dir)
+                    if (stationSet.isEmpty() || Collections.disjoint(mainStations, stationSet)) continue
+                    result.add(stationSet)
+                }
+            }
+            return result
+        }
+
+        /**
+         * 判断当前时间轴下是否存在支线。
+         *
+         * @param visible 可见方向列表
+         * @return 存在与主线共享站的更短交路时为 {@code true}
+         */
+        @JvmStatic
+        fun hasShortTurn(visible: List<Direction>?): Boolean {
+            return shortTurnStationSets(visible).isNotEmpty()
+        }
+
+        /**
+         * 判断当前时间轴下线路是否分段运营（站点图存在多个连通分量）。
+         *
+         * <p>与 {@link #shortTurnStationSets(List)} 共用站点邻接图；分量多于一个即分段运营。</p>
+         *
+         * @param visible 可见方向列表
+         * @return 连通分量多于一个时为 {@code true}
+         */
+        @JvmStatic
+        fun isSegmented(visible: List<Direction>?): Boolean {
+            val adj = buildAdjacency(visible)
+            if (adj.isEmpty()) return false
+            return connectedComponents(adj).size > 1
         }
     }
 }
