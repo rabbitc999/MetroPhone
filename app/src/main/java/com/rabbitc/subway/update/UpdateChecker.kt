@@ -39,7 +39,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 object UpdateChecker {
 
     /** GitHub 仓库路径；仓库改名时同步这里的 REPO 与 API / PAGE。 */
-    const val REPO = "rabbitc999/MetroPhone"
+    const val REPO = "rabbitc999/MetroApp"
 
     /** GitHub latest release 接口，只读元信息，不上传任何内容。 */
     private const val API = "https://api.github.com/repos/$REPO/releases/latest"

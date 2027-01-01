@@ -35,7 +35,7 @@ class AboutActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.aboutVersion).text = UpdateChecker.displayVersion(appVersionName())
 
         findViewById<View>(R.id.aboutGithubRow).setOnClickListener {
-            openUrl("https://github.com/rabbitc999/MetroPhone")
+            openUrl("https://github.com/rabbitc999/MetroApp")
         }
         findViewById<View>(R.id.aboutBilibiliRow).setOnClickListener { openBilibiliSpace() }
 

@@ -259,9 +259,9 @@ def check_version_consistency() -> None:
         ("app/src/main/java/com/rabbitc/subway/update/UpdateChecker.kt",
          f'ifBlank {{ "{version}" }}'),
         ("app/src/main/java/com/rabbitc/subway/update/UpdateChecker.kt",
-         'const val REPO = "rabbitc999/MetroPhone"'),
+         'const val REPO = "rabbitc999/MetroApp"'),
         ("app/src/main/java/com/rabbitc/subway/activity/AboutActivity.kt",
-         '"https://github.com/rabbitc999/MetroPhone"'),
+         '"https://github.com/rabbitc999/MetroApp"'),
     ]
     for rel, needle in expectations:
         if needle not in read(rel):
