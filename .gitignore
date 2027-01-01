@@ -53,6 +53,7 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+*.stackdump
 *.pdb
 *.osm.pbf
 
